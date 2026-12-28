@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One Cut</title>
+<meta name="claude:search" content="One Cut, a daily puzzle game. Drag a straight line across an odd paper shape to slice it into two equal areas, then see how close to 50/50 you got. One cut a day, with a score, streak and shareable result. Bright cut-paper look; a Wordle-style daily about judging area by eye.">
+<meta name="description" content="Slice an odd shape into two equal areas with a single line. One cut a day.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231f3fd1' d='M3 5 20 2 12 30 5 24z'/%3E%3Cpath fill='%23c4281a' d='M23 2 30 14 25 28 15 30z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>One Cut</h1>
+    <p id="number"></p>
+  </header>
+
+  <svg id="board" viewBox="0 0 100 100" tabindex="0" role="application"
+    aria-label="Today's shape. Drag to draw a line across it. With a keyboard: arrow keys move the line, Shift with left or right turns it, Enter cuts.">
+    <g id="shape"></g>
+    <g id="line"></g>
+  </svg>
+
+  <section id="play">
+    <p>Drag a line that splits the shape into two equal areas. You get one cut a day.</p>
+    <button id="cut" disabled>Cut</button>
+  </section>
+
+  <section id="result" hidden>
+    <div aria-live="polite">
+      <h2 id="verdict"></h2>
+      <p id="split"><b id="small"></b><i aria-hidden="true"></i><b id="large"></b></p>
+      <p><strong id="score"></strong> <span id="hint"></span></p>
+    </div>
+    <button id="share">Copy result</button>
+    <textarea id="copy" rows="4" readonly hidden aria-label="Your result, to copy"></textarea>
+    <dl id="stats"></dl>
+    <p>Next shape in <time id="next"></time></p>
+  </section>
+
+  <noscript>One Cut needs JavaScript.</noscript>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffc629, #2a1745);
+  --ink: light-dark(#1b1530, #fff3d6);
+  --a: light-dark(#1f3fd1, #ffc629);
+  --b: light-dark(#c4281a, #ff6b57);
+  --shadow: light-dark(#d99a00, #180b2b);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 17px/1.45 Gabarito, "Trebuchet MS", system-ui, sans-serif;
+}
+main { max-width: 600px; margin: auto; padding: 16px 16px 40px; }
+header { display: flex; align-items: baseline; justify-content: space-between; }
+h1, h2, p { margin: 0; }
+h1, h2 { font-weight: 800; line-height: 1.05; }
+h1 { font-size: 40px; }
+h2 { font-size: 32px; }
+
+#board {
+  display: block;
+  width: min(100%, 64svh);
+  min-width: min(100%, 280px);
+  margin: 8px auto;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+#board.done { touch-action: auto; cursor: default; }
+#board:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 12px; }
+
+.piece { transition: transform .5s cubic-bezier(.2, 1.4, .4, 1); }
+.piece .paper { transition: fill .3s; }
+.a { fill: var(--a); }
+.b { fill: var(--b); }
+.under { fill: var(--shadow); }
+.half { stroke: var(--bg); stroke-width: .8; stroke-dasharray: 2 1.6; }
+.guide { stroke: var(--ink); stroke-width: .7; }
+.slit { stroke: var(--bg); stroke-width: 1; }
+.grip { fill: var(--bg); stroke: var(--ink); stroke-width: .9; cursor: grab; }
+.scissors { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
+
+section { text-align: center; }
+section > * + * { margin-top: 14px; }
+#play p { max-width: 24em; margin-inline: auto; }
+button {
+  min-height: 52px;
+  padding: 0 36px;
+  border: 0;
+  border-radius: 6px 14px 8px 12px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 800 20px/1 Gabarito, "Trebuchet MS", system-ui, sans-serif;
+  cursor: pointer;
+}
+button:disabled { opacity: .35; cursor: default; }
+#split {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  font-size: clamp(52px, 16vw, 84px);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+#split i { width: 4px; height: .7em; background: var(--ink); rotate: 12deg; }
+#split .a { color: var(--a); }
+#split .b { color: var(--b); }
+#score { font-size: 22px; }
+#copy { display: block; width: 100%; padding: 12px; font: inherit; }
+dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 24px 0 0; }
+dl div { display: flex; flex-direction: column-reverse; }
+dt { font-size: 15px; }
+dd { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.1; }
+time { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .piece, .piece .paper { transition: none; }
+}
